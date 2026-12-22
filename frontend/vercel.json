@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://YOUR-RENDER-URL.onrender.com/:path*" }
+    { "source": "/api/:path*", "destination": "https://salesops-api.onrender.com/:path*" }
   ]
 }
