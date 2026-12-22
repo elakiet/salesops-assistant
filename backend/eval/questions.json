@@ -1,0 +1,14 @@
+[
+  {"question": "Which region has the highest Closed Won revenue?", "tool": "query_sales_db",
+   "check_sql": "SELECT r.region FROM deals d JOIN reps r ON r.id = d.rep_id WHERE d.stage = 'Closed Won' GROUP BY r.region ORDER BY SUM(d.amount) DESC LIMIT 1"},
+  {"question": "How many deals are currently in Negotiation?", "tool": "query_sales_db",
+   "check_sql": "SELECT COUNT(*) FROM deals WHERE stage = 'Negotiation'"},
+  {"question": "Which rep closed the most deals?", "tool": "query_sales_db",
+   "check_sql": "SELECT r.name FROM deals d JOIN reps r ON r.id = d.rep_id WHERE d.stage = 'Closed Won' GROUP BY r.name ORDER BY COUNT(*) DESC LIMIT 1"},
+  {"question": "What is the most common product in Closed Won deals?", "tool": "query_sales_db",
+   "check_sql": "SELECT product FROM deals WHERE stage = 'Closed Won' GROUP BY product ORDER BY COUNT(*) DESC LIMIT 1"},
+  {"question": "Who needs to approve a 25% discount?", "tool": "search_playbooks", "expect": "VP of Sales"},
+  {"question": "How early should we start a Healthcare renewal?", "tool": "search_playbooks", "expect": "150"},
+  {"question": "Which team handles contract redlines?", "tool": "search_playbooks", "expect": "Deal Desk"},
+  {"question": "My CRM dashboard is showing wrong numbers and it's blocking a deal closing this week. Please get someone on it.", "tool": "create_ticket", "expect": "Revenue Operations"}
+]
